@@ -1,0 +1,14 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Dati di test generati a runtime dal server (non da versionare)
+MailServer/data/

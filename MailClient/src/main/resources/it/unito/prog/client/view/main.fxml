@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="it.unito.prog.client.controller.MainController"
+            prefWidth="600" prefHeight="400"
+            minWidth="360" minHeight="280">
+
+    <!-- TOP: status/header -->
+    <top>
+        <VBox spacing="6" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <!-- header row -->
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Inbox" style="-fx-font-size: 14px; -fx-font-weight: bold;"
+                       minWidth="-1"/>
+
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <Circle fx:id="serverStatusDot" radius="5"/>
+                    <Label fx:id="serverStatusLabel" text="Server OFFLINE"
+                           maxWidth="1.7976931348623157E308"
+                           textOverrun="ELLIPSIS"/>
+                </HBox>
+
+                <!-- utente loggato -->
+                <Label fx:id="loggedUserLabel"
+                       text="Logged as: -"
+                       maxWidth="1.7976931348623157E308"
+                       textOverrun="ELLIPSIS"/>
+
+                <Label fx:id="newMailLabel" text="New Mail: 0" minWidth="-1"/>
+
+                <!-- spacer: spinge Logout a destra -->
+                <Region HBox.hgrow="ALWAYS" />
+
+                <Button text="Logout" onAction="#handleLogout" minWidth="-1"/>
+            </HBox>
+
+            <!-- toast row -->
+            <Label fx:id="toastLabel"
+                   text=""
+                   visible="false"
+                   managed="false"
+                   style="-fx-text-fill: #2ecc71; -fx-font-weight: bold;"/>
+        </VBox>
+    </top>
+
+    <!-- CENTER: inbox list -->
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <ListView fx:id="inboxList" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </center>
+
+    <!-- BOTTOM: action bar -->
+    <bottom>
+        <FlowPane hgap="8" vgap="8" BorderPane.alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Button text="Compose" onAction="#handleCompose"/>
+
+            <Button fx:id="replyBtn" text="Reply" onAction="#handleReplySelected" disable="true"/>
+            <Button fx:id="replyAllBtn" text="Reply All" onAction="#handleReplyAllSelected" disable="true"/>
+            <Button fx:id="forwardBtn" text="Forward" onAction="#handleForwardSelected" disable="true"/>
+
+            <Button fx:id="deleteBtn" text="Delete" onAction="#handleDeleteSelected" disable="true"/>
+        </FlowPane>
+    </bottom>
+
+</BorderPane>

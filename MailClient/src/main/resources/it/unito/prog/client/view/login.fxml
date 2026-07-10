@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="it.unito.prog.client.controller.LoginController">
+
+    <center>
+        <VBox spacing="10" alignment="CENTER">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Mail Client - Login"/>
+
+            <TextField fx:id="emailField" promptText="you@example.com" maxWidth="250"/>
+
+            <Button text="Connetti" onAction="#handleLogin" maxWidth="150"/>
+
+            <Label fx:id="statusLabel" textFill="red"/>
+        </VBox>
+    </center>
+</BorderPane>

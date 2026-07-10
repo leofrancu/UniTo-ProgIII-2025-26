@@ -1,0 +1,11 @@
+allprojects {
+    group = 'it.unito.prog'
+    version = '0.1.0'
+    repositories { mavenCentral() }
+}
+
+subprojects {
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+}

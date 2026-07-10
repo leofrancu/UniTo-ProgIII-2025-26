@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="it.unito.prog.client.controller.ComposeController"
+            prefWidth="640" prefHeight="440"
+            minWidth="520" minHeight="360">
+
+    <!-- CENTER scrollabile: se riduci troppo, scrolli qui -->
+    <center>
+        <ScrollPane fitToWidth="true" pannable="true" hbarPolicy="NEVER">
+            <content>
+                <VBox spacing="10" minHeight="320">
+                    <padding>
+                        <Insets top="12" right="12" bottom="12" left="12"/>
+                    </padding>
+
+                    <GridPane hgap="10" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="70" prefWidth="80" hgrow="NEVER"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="A:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="toField"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="1"
+                                   maxWidth="Infinity"/>
+
+                        <Label text="Oggetto:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="subjectField"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="1"
+                                   maxWidth="Infinity"/>
+                    </GridPane>
+
+                    <!-- Body cresce, ma quando lo spazio manca si scrolla il center -->
+                    <TextArea fx:id="bodyArea"
+                              promptText="Scrivi qui il messaggio..."
+                              wrapText="true"
+                              maxWidth="Infinity"
+                              prefRowCount="12"
+                              VBox.vgrow="ALWAYS"/>
+
+                    <Label fx:id="statusLabel"
+                           text=""
+                           wrapText="true"
+                           maxWidth="Infinity"/>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+    <!-- BOTTOM sempre visibile -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT" minHeight="52">
+            <padding>
+                <Insets top="10" right="12" bottom="10" left="12"/>
+            </padding>
+
+            <Button text="Annulla"
+                    cancelButton="true"
+                    onAction="#handleCancel"/>
+
+            <Button text="Invia"
+                    defaultButton="true"
+                    onAction="#handleSend"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

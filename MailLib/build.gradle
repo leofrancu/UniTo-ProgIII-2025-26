@@ -1,0 +1,13 @@
+plugins { id 'java-library' }
+
+repositories { mavenCentral() }
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+    withSourcesJar()
+    withJavadocJar()
+}
+
+dependencies {
+    api 'org.json:json:20231013'
+}

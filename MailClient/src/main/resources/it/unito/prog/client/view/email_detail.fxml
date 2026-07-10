@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="it.unito.prog.client.controller.EmailDetailController"
+            prefWidth="780" prefHeight="520"
+            minWidth="620" minHeight="420">
+
+    <top>
+        <ToolBar>
+            <Button text="Reply" onAction="#onReply"/>
+            <Button text="Reply All" onAction="#onReplyAll"/>
+            <Button text="Forward" onAction="#onForward"/>
+            <Button text="Delete" onAction="#onDelete"/>
+
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Chiudi" onAction="#onClose"/>
+        </ToolBar>
+    </top>
+
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label fx:id="fromLabel" text="Da:"/>
+            <Label fx:id="toLabel" text="A:"/>
+            <Label fx:id="subjectLabel" text="Oggetto:"/>
+
+            <TextArea fx:id="bodyArea" editable="false" wrapText="true"
+                      prefHeight="400"/>
+        </VBox>
+    </center>
+
+</BorderPane>

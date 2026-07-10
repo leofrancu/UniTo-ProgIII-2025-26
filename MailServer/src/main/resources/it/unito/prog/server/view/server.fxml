@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            prefWidth="800" prefHeight="400">
+
+    <top>
+        <ToolBar>
+            <Label text="Mail Server — log eventi" style="-fx-font-size: 14px;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Pulisci log" onAction="#onClearLog"/>
+        </ToolBar>
+    </top>
+
+    <center>
+        <TextArea fx:id="logArea" editable="false" wrapText="false"
+                  style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;"/>
+    </center>
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+</BorderPane>
